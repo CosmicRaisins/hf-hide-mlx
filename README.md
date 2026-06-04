@@ -9,7 +9,9 @@ because if you're on CUDA/Linux they're pure noise.
 A model card/row is hidden if **any** of these is true (each toggleable in the popup):
 
 - the repo is under the **`mlx-community`** org, or
-- the repo name contains **`mlx`** as a token (`Qwen3-8B-mlx-4bit`, `Model-MLX-DWQ`, …), or
+- the repo name carries an MLX/Apple-Silicon scheme token — **`mlx`** or **`jang`**
+  (the JANG family: `JANG_2L` / `JANG_4M` / `JANGTQ`), e.g. `Qwen3-8B-mlx-4bit` or
+  `Gemma-4-26B-A4B-JANG_2L-CRACK`, or
 - the card carries an explicit MLX **library/`other` tag** link.
 
 It re-applies on infinite scroll and client-side navigation (MutationObserver +
@@ -29,10 +31,12 @@ To temporarily see MLX repos again, click the icon and uncheck **Enabled**
 
 ## Notes / tuning
 
-- Disable **"Hide repos with 'mlx' in the name"** if you ever want to keep
-  individual-uploader repos and only drop the `mlx-community` org.
-- The name match treats `mlx` as a whole token, so it won't nuke a hypothetical
-  `mlxbert`. Loosen `NAME_RE` in `content.js` if you want broader matching.
+- Disable **"Hide MLX-scheme names"** if you ever want to keep individual-uploader
+  repos and only drop the `mlx-community` org.
+- The name match treats `mlx` as a whole token and `jang` as a prefix, so
+  `mlxbert`/`django` stay safe. Add more **verified** MLX scheme tokens to
+  `NAME_RE` in `content.js`; DWQ is excluded on purpose (it collides with the
+  non-MLX `DwQ-R1` family).
 - Firefox: works with minor packaging differences (it also supports MV3); load
   via `about:debugging` → "Load Temporary Add-on".
 
