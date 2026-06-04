@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font: 13px/1.4 system-ui, sans-serif; margin: 14px; width: 240px; color: #111; }
+    h1 { font-size: 14px; margin: 0 0 10px; }
+    label { display: flex; gap: 8px; align-items: center; margin: 9px 0; }
+    code { background: #f1f1f1; padding: 0 4px; border-radius: 3px; }
+    .count { color: #777; font-size: 12px; margin-top: 12px; border-top: 1px solid #eee; padding-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Hide MLX Quants</h1>
+  <label><input type="checkbox" id="enabled"> Enabled</label>
+  <label><input type="checkbox" id="hideMlxCommunity"> Hide <code>mlx-community</code> org</label>
+  <label><input type="checkbox" id="matchName"> Hide repos with &ldquo;mlx&rdquo; in the name</label>
+  <div class="count" id="count">&mdash;</div>
+  <script src="popup.js"></script>
+</body>
+</html>

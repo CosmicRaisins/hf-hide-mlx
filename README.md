@@ -1,0 +1,49 @@
+# Hide MLX Quants on Hugging Face
+
+A tiny Chrome/Chromium extension that removes MLX (Apple Silicon) model repos
+from Hugging Face search results, trending, profile listings, and model trees —
+because if you're on CUDA/Linux they're pure noise.
+
+## What it hides
+
+A model card/row is hidden if **any** of these is true (each toggleable in the popup):
+
+- the repo is under the **`mlx-community`** org, or
+- the repo name contains **`mlx`** as a token (`Qwen3-8B-mlx-4bit`, `Model-MLX-DWQ`, …), or
+- the card carries an explicit MLX **library/`other` tag** link.
+
+It re-applies on infinite scroll and client-side navigation (MutationObserver +
+history hooks), and matches on the repo path / org — not HF's hashed CSS
+classes — so it keeps working when HF reshuffles their markup.
+
+## Install (unpacked)
+
+1. Open `chrome://extensions` (or `brave://extensions`, `edge://extensions`).
+2. Toggle **Developer mode** on (top right).
+3. Click **Load unpacked** and select this folder (`hf-hide-mlx/`).
+4. Visit https://huggingface.co/models — MLX repos are gone. Click the toolbar
+   icon to toggle behavior or see how many were hidden on the page.
+
+To temporarily see MLX repos again, click the icon and uncheck **Enabled**
+(no reload needed).
+
+## Notes / tuning
+
+- Disable **"Hide repos with 'mlx' in the name"** if you ever want to keep
+  individual-uploader repos and only drop the `mlx-community` org.
+- The name match treats `mlx` as a whole token, so it won't nuke a hypothetical
+  `mlxbert`. Loosen `NAME_RE` in `content.js` if you want broader matching.
+- Firefox: works with minor packaging differences (it also supports MV3); load
+  via `about:debugging` → "Load Temporary Add-on".
+
+## Permissions
+
+- `storage` — remembers your toggle settings.
+- host access to `https://huggingface.co/*` — runs the content script that hides
+  cards and reports the per-page hidden count to the popup.
+
+No data is collected, transmitted, or shared. Everything runs locally in your browser.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

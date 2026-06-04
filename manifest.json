@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Hide MLX Quants on Hugging Face",
+  "version": "1.0.0",
+  "description": "Hides MLX (Apple Silicon) model repos from Hugging Face search, listings, and model trees.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://huggingface.co/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://huggingface.co/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "Hide MLX Quants",
+    "default_popup": "popup.html"
+  }
+}
