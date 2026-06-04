@@ -16,8 +16,14 @@
     "posts", "new", "notifications", "chat", "enterprise", "subscribe", "api"
   ]);
 
-  // "mlx" as a standalone token (mlx-4bit, MLX_DWQ, foo.mlx) — not inside a word.
-  const NAME_RE = /(?:^|[^a-z])mlx(?:[^a-z]|$)/i;
+  // MLX / Apple-Silicon quant-scheme tokens as they appear in repo NAMES. Some
+  // MLX repos brand the scheme instead of saying "mlx" — both verified via the
+  // HF API as library_name=mlx + tag "apple-silicon":
+  //   mlx          whole token  (Model-mlx-4bit, MODEL-MLX-8bit)
+  //   jang (prefix)             (Gemma-4-26B-A4B-JANG_2L-CRACK, …-JANG_4M, …-JANGTQ)
+  // "dwq" is intentionally excluded: it collides with non-MLX names such as
+  // "DwQ-R1" (a transformers finetune). Only add schemes confirmed MLX-only.
+  const NAME_RE = /(?:^|[^a-z])mlx(?:[^a-z]|$)|(?:^|[^a-z])jang/i;
 
   function parse(href) {
     if (!href || href[0] !== "/") return null;
