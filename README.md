@@ -1,8 +1,12 @@
 # Hide MLX Quants on Hugging Face
 
-A tiny Chrome/Chromium extension that removes MLX (Apple Silicon) model repos
-from Hugging Face search results, trending, profile listings, and model trees —
-because if you're on CUDA/Linux they're pure noise.
+> Think Different™ → Upload the Same™ 47 Times.
+
+A tiny Chrome/Chromium extension that courageously removes all the MLX (Apple
+Silicon) weights from your Hugging Face feed — search results, trending, profile
+listings, and model trees. Wow, so Apple's the one spamming the registry these
+days, huh? If you're on CUDA/Linux it's pure noise, so this scrubs it out and
+gives you back a feed full of models you can actually run.
 
 ## What it hides
 
@@ -26,8 +30,8 @@ classes — so it keeps working when HF reshuffles their markup.
 4. Visit https://huggingface.co/models — MLX repos are gone. Click the toolbar
    icon to toggle behavior or see how many were hidden on the page.
 
-To temporarily see MLX repos again, click the icon and uncheck **Enabled**
-(no reload needed).
+To temporarily let the Apple Silicon back in, click the icon and uncheck
+**Enabled** (no reload needed).
 
 ## Notes / tuning
 
@@ -46,7 +50,8 @@ To temporarily see MLX repos again, click the icon and uncheck **Enabled**
 - host access to `https://huggingface.co/*` — runs the content script that hides
   cards and reports the per-page hidden count to the popup.
 
-No data is collected, transmitted, or shared. Everything runs locally in your browser.
+No data is collected, transmitted, or shared. Everything runs locally in your
+browser. Courageously.
 
 ## License
 
